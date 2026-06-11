@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Warum Sport wichtig ist</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Screens */
+.screen {
+  display: none;
+  padding: 5vw;
+}
+.active { display: block; }
+
+/* Typography */
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+p { font-size: clamp(1.3rem, 3.5vw, 2.2rem); }
+
+/* Buttons */
+button {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  width: 90%;
+  border: none;
+  border-radius: 12px;
+  margin: 3vh auto;
+  display: block;
+}
+
+.start-btn {
+  background: #2e7d32;
+  color: white;
+  height: clamp(50px, 10vh, 120px);
+}
+
+.answer-btn {
+  background: #ddd;
+  height: clamp(60px, 12vh, 140px);
+}
+
+/* Quiz layout */
+#quiz {
+  padding-top: 14vh;
+  padding-bottom: calc(16vh + env(safe-area-inset-bottom));
+}
+
+.question {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  margin-bottom: 5vh;
+}
+
+/* Top button */
+.top-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.text-btn {
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  background: #ddd;
+  width: auto;
+  padding: 1vh 2vw;
+}
+
+/* Overlay */
+.overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: white;
+  padding: 5vw;
+  overflow: auto;
+}
+
+/* Progress */
+.progress-container {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 1.2rem;
+  background: #ccc;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #2e7d32;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="start" class="screen active">
+<h1>Warum Sport wichtig ist</h1>
+
+<p>Lies den Text und klicke unten auf START, um die Übung zu beginnen.</p>
+
+<p>
+Warum Sport so wichtig ist<br><br>
+Wer möchte nicht gesund sein und lange leben? Dafür kann man etwas tun: sich bewegen. Wie kann Sport helfen?<br><br>
+Gesundheit: Bewegung hilft bei vielen Gesundheitsproblemen. Das weiß jeder. Wenn man sich täglich bewegt, ist man nicht (mehr) so oft krank. Haben Sie Probleme mit dem Herz? Dann sollten Sie unbedingt Sport machen. Unsere Fitnesstrainer beraten Sie gern.<br><br>
+Schlaf: Sie können nicht gut schlafen? Sport hilft! Aber: Sie dürfen nicht abends kurz vor dem Schlafen Sport treiben. Besser ist es, wenn Sie am (späten) Nachmittag trainieren.<br><br>
+Glück: Der Tag war anstrengend? Sie hatten Stress? Da hilft Bewegung. Sport macht glücklich – das sagen auch Ärzte. Ein Besuch im Fitnessstudio kann dabei helfen. Kommen Sie zu uns und machen Sie den Test!<br><br>
+Kraft: Sport macht stärker. Sie haben mehr Kraft für den Alltag: für den Beruf und für die Familie. Das funktioniert aber nur, wenn Sie täglich etwas für den Körper tun.<br><br>
+Aussehen: Sie wiegen zu viel? Bewegung tut gut. Keine Zeit? Doch! Es hilft schon, wenn Sie jeden Tag nur ein paar Minuten trainieren, z. B. im Alltag: Nehmen Sie nicht den Aufzug, laufen Sie. Fahren Sie nicht mit dem Auto zum Supermarkt, gehen Sie lieber zu Fuß.<br><br>
+Spaß: Bewegung macht Spaß, besonders wenn Sie nicht allein trainieren und zusammen mit einer Freundin oder einem Freund zu uns ins Fitnessstudio kommen. Bei uns können Sie auch neue Sportarten wie gemischte Kampfkünste, Seilspringen oder intensive Trainingsreihen kennenlernen.
+</p>
+
+<button class="start-btn" onclick="startQuiz()">START</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+
+<div class="top-row">
+<button class="text-btn" onclick="toggleText()">Text</button>
+</div>
+
+<div id="overlay" class="overlay">
+<button onclick="toggleText()">Schließen</button>
+<p>
+Warum Sport so wichtig ist<br><br>
+Wer möchte nicht gesund sein und lange leben? Dafür kann man etwas tun: sich bewegen. Wie kann Sport helfen?<br><br>
+Gesundheit: Bewegung hilft bei vielen Gesundheitsproblemen. Das weiß jeder. Wenn man sich täglich bewegt, ist man nicht (mehr) so oft krank. Haben Sie Probleme mit dem Herz? Dann sollten Sie unbedingt Sport machen. Unsere Fitnesstrainer beraten Sie gern.<br><br>
+Schlaf: Sie können nicht gut schlafen? Sport hilft! Aber: Sie dürfen nicht abends kurz vor dem Schlafen Sport treiben. Besser ist es, wenn Sie am (späten) Nachmittag trainieren.<br><br>
+Glück: Der Tag war anstrengend? Sie hatten Stress? Da hilft Bewegung. Sport macht glücklich – das sagen auch Ärzte. Ein Besuch im Fitnessstudio kann dabei helfen. Kommen Sie zu uns und machen Sie den Test!<br><br>
+Kraft: Sport macht stärker. Sie haben mehr Kraft für den Alltag: für den Beruf und für die Familie. Das funktioniert aber nur, wenn Sie täglich etwas für den Körper tun.<br><br>
+Aussehen: Sie wiegen zu viel? Bewegung tut gut. Keine Zeit? Doch! Es hilft schon, wenn Sie jeden Tag nur ein paar Minuten trainieren, z. B. im Alltag: Nehmen Sie nicht den Aufzug, laufen Sie. Fahren Sie nicht mit dem Auto zum Supermarkt, gehen Sie lieber zu Fuß.<br><br>
+Spaß: Bewegung macht Spaß, besonders wenn Sie nicht allein trainieren und zusammen mit einer Freundin oder einem Freund zu uns ins Fitnessstudio kommen. Bei uns können Sie auch neue Sportarten wie gemischte Kampfkünste, Seilspringen oder intensive Trainingsreihen kennenlernen.
+</p>
+</div>
+
+<div id="question" class="question"></div>
+<div id="answers"></div>
+
+</div>
+
+<!-- END -->
+<div id="end" class="screen">
+<h1>Fertig! Gut gemacht.</h1>
+<button class="start-btn" onclick="restart()">Nochmal von vorne</button>
+</div>
+
+<div class="progress-container">
+<div id="progress" class="progress-bar"></div>
+</div>
+
+<script>
+const questions = [
+
+/* R/F */
+
+{
+  type:"rf",
+  question:"Sport hilft der Gesundheit.",
+  options:["Richtig","Falsch"],
+  correctIndex:0
+},
+{
+  type:"rf",
+  question:"Mit Sport ist man oft krank.",
+  options:["Richtig","Falsch"],
+  correctIndex:1
+},
+{
+  type:"rf",
+  question:"Sport hilft beim Schlafen.",
+  options:["Richtig","Falsch"],
+  correctIndex:0
+},
+{
+  type:"rf",
+  question:"Man soll spät abends Sport machen.",
+  options:["Richtig","Falsch"],
+  correctIndex:1
+},
+{
+  type:"rf",
+  question:"Sport hilft bei Stress.",
+  options:["Richtig","Falsch"],
+  correctIndex:0
+},
+{
+  type:"rf",
+  question:"Sport macht stärker.",
+  options:["Richtig","Falsch"],
+  correctIndex:0
+},
+{
+  type:"rf",
+  question:"Sport hilft beim Abnehmen.",
+  options:["Richtig","Falsch"],
+  correctIndex:0
+},
+{
+  type:"rf",
+  question:"Sport macht keinen Spaß.",
+  options:["Richtig","Falsch"],
+  correctIndex:1
+},
+
+/* MC */
+
+{
+  type:"mc",
+  question:"Warum macht man Sport?",
+  options:["für die Gesundheit","für Stress","für Langeweile"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Wann soll man Sport machen?",
+  options:["am Nachmittag","nachts","gar nicht"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Was sagen Ärzte?",
+  options:["Sport macht glücklich","Sport ist schlecht","Sport ist egal"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Was passiert mit dem Körper?",
+  options:["stärker","schwächer","gleich"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Was hilft im Alltag?",
+  options:["Bewegung","Sitzen","Schlafen"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Wie kommt man zum Supermarkt?",
+  options:["zu Fuß","nur Auto","gar nicht"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Mit wem macht Sport Spaß?",
+  options:["mit Freunden","allein","mit niemand"],
+  correctIndex:0
+},
+{
+  type:"mc",
+  question:"Was kann man im Fitnessstudio machen?",
+  options:["neue Sportarten lernen","nur schlafen","nur essen"],
+  correctIndex:0
+}
+
+];
+
+let current=0;
+
+function startQuiz(){
+document.getElementById("start").classList.remove("active");
+document.getElementById("quiz").classList.add("active");
+showQuestion();
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("question").innerText=q.question;
+
+let answers=document.getElementById("answers");
+answers.innerHTML="";
+
+q.options.forEach((opt,i)=>{
+let btn=document.createElement("button");
+btn.innerText=opt;
+btn.className="answer-btn";
+
+btn.onclick=()=>{
+if(i===q.correctIndex){
+btn.style.background="#2e7d32";
+btn.style.color="white";
+setTimeout(()=>{
+current++;
+updateProgress();
+if(current<questions.length) showQuestion();
+else endQuiz();
+},3000);
+}else{
+btn.style.background="#c62828";
+btn.style.color="white";
+}
+};
+
+answers.appendChild(btn);
+});
+}
+
+function updateProgress(){
+document.getElementById("progress").style.width=(current/questions.length*100)+"%";
+}
+
+function endQuiz(){
+document.getElementById("quiz").classList.remove("active");
+document.getElementById("end").classList.add("active");
+}
+
+function restart(){
+current=0;
+updateProgress();
+document.getElementById("end").classList.remove("active");
+document.getElementById("start").classList.add("active");
+}
+
+function toggleText(){
+let o=document.getElementById("overlay");
+o.style.display = (o.style.display==="block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
+``
